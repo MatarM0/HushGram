@@ -63,15 +63,25 @@ jobs:
       - name: Build the bundle
         run: ./gradlew :patches:buildAndroid --no-daemon
 
-      # When a checksum is missing from gradle/verification-metadata.xml, keep Gradle's report so
-      # the artifact can be checked and added to the file by hand.
-      - name: Keep the dependency verification report
+      # When a checksum is missing from gradle/verification-metadata.xml, print what the build
+      # downloaded for each artifact the report names, with the repository's published SHA-1,
+      # so the entry can be checked and added to the file by hand.
+      - name: Show checksums of unverified artifacts
         if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: dependency-verification-report
-          path: build/reports/dependency-verification/
-          if-no-files-found: ignore
+        run: |
+          for report in build/reports/dependency-verification/*/dependency-verification-report.html; do
+            [ -f "$report" ] || continue
+            grep -oE '[A-Za-z0-9._-]+-[0-9][A-Za-z0-9._-]*\.(jar|pom|module|aar)' "$report" | sort -u | while read -r name; do
+              find ~/.gradle/caches/modules-2/files-2.1 -name "$name" | while read -r file; do
+                hash_dir=$(dirname "$file"); version_dir=$(dirname "$hash_dir")
+                module_dir=$(dirname "$version_dir"); group_dir=$(dirname "$module_dir")
+                group=$(basename "$group_dir"); module=$(basename "$module_dir"); version=$(basename "$version_dir")
+                url="https://maven.google.com/${group//.//}/$module/$version/$name.sha1"
+                published=$(curl -sfL "$url" | cut -c1-40 || true)
+                echo "VERIFY $group:$module:$version $name sha256=$(sha256sum "$file" | cut -d' ' -f1) sha1=$(sha1sum "$file" | cut -d' ' -f1) google_sha1=${published:-none}"
+              done
+            done
+          done
 
       - name: Publish the release
         run: |
