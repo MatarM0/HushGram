@@ -54,7 +54,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Set the version
-        run: sed -i -E "s/^version = .*/version = $VERSION/" gradle.properties
+        # gradlew is checked in without its executable bit.
+        run: |
+          chmod +x gradlew
+          sed -i -E "s/^version = .*/version = $VERSION/" gradle.properties
 
       - name: Generate the patch list
         run: ./gradlew :patches:generatePatchesList --no-daemon
