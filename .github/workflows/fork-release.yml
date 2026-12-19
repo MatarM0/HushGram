@@ -51,8 +51,6 @@ jobs:
       - name: Point Gradle at the Android SDK
         run: echo "sdk.dir=$ANDROID_HOME" > local.properties
 
-      - uses: gradle/actions/setup-gradle@v4
-
       - name: Set the version
         # gradlew is checked in without its executable bit.
         run: |
