@@ -1,0 +1,94 @@
+# Builds the patch bundle from this fork, publishes it as a GitHub release, and points
+# patches-bundle.json at it, so Morphe Manager (with this repository added as a source)
+# offers the fork's patches. Run it from the Actions tab: "Fork release" > Run workflow.
+name: Fork release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Bundle version, for example 0.0.27. Must be new each run."
+        required: true
+
+permissions:
+  contents: write
+  packages: read
+
+concurrency:
+  group: fork-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ inputs.version }}
+      # The Morphe patcher comes from GitHub Packages; the workflow token can read it.
+      GITHUB_ACTOR: ${{ github.actor }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Check the version
+        run: |
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Version must look like 0.0.27"; exit 1
+          fi
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "::error::Release v$VERSION already exists. Pick a new version."; exit 1
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Set the version
+        run: sed -i -E "s/^version = .*/version = $VERSION/" gradle.properties
+
+      - name: Generate the patch list
+        run: ./gradlew :patches:generatePatchesList --no-daemon
+
+      - name: Build the bundle
+        run: ./gradlew :patches:buildAndroid --no-daemon
+
+      - name: Publish the release
+        run: |
+          mpp="patches/build/release/patches-$VERSION.mpp"
+          test -f "$mpp" || { echo "::error::$mpp was not built"; ls -la patches/build/release || true; exit 1; }
+          notes=$(awk '/^## Unreleased/{on=1; next} /^## /{if(on) exit} on' CHANGELOG.md)
+          printf '%s\n' "${notes:-Built from ${GITHUB_SHA}.}" > notes.md
+          gh release create "v$VERSION" "$mpp" --title "v$VERSION" --notes-file notes.md --target "$GITHUB_SHA"
+
+      - name: Point patches-bundle.json at the release
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os
+          version = os.environ["VERSION"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          with open("notes.md", encoding="utf-8") as f:
+              notes = f.read().strip()
+          bundle = {
+              "created_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S"),
+              "description": f"## {version}\n\n{notes}",
+              "download_url": f"https://github.com/{repo}/releases/download/v{version}/patches-{version}.mpp",
+              "signature_download_url": "",
+              "version": version,
+          }
+          with open("patches-bundle.json", "w", encoding="utf-8") as f:
+              json.dump(bundle, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add patches-bundle.json gradle.properties patches-list.json
+          git commit -m "Fork release v$VERSION"
+          git push origin "HEAD:${{ github.event.repository.default_branch }}"
