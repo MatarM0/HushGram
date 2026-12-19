@@ -63,6 +63,16 @@ jobs:
       - name: Build the bundle
         run: ./gradlew :patches:buildAndroid --no-daemon
 
+      # When a checksum is missing from gradle/verification-metadata.xml, keep Gradle's report so
+      # the artifact can be checked and added to the file by hand.
+      - name: Keep the dependency verification report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-verification-report
+          path: build/reports/dependency-verification/
+          if-no-files-found: ignore
+
       - name: Publish the release
         run: |
           mpp="patches/build/release/patches-$VERSION.mpp"
