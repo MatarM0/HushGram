@@ -2078,6 +2078,8 @@ Glass in chats	Vidro nos chats
 Gives a chat's top bar and message bar frosted glass and puts the back, call and video buttons on round glass circles. It shows the next time you open a chat. Needs Android 12 or newer for the blur.	Dá à barra superior e à barra de mensagem de um chat um vidro fosco e coloca os botões de voltar, ligação e vídeo em círculos de vidro. Aparece na próxima vez que você abrir um chat. O desfoque exige Android 12 ou mais recente.
 Center names in chats	Centralizar nomes nos chats
 Puts the name and username at the top of a chat in the middle of the bar. A long name sits as near the middle as the call buttons leave room for.	Coloca o nome e o nome de usuário do topo de um chat no meio da barra. Um nome longo fica o mais perto do meio que os botões de chamada deixam.
+Right-to-left text in chats	Texto da direita para a esquerda nos chats
+A message that starts in Arabic, Hebrew or another right-to-left language reads from the right, so other words mixed into it stay in order. The message box does the same.	Uma mensagem que começa em árabe, hebraico ou outro idioma escrito da direita para a esquerda é lida a partir da direita, então as outras palavras no meio dela ficam em ordem. A caixa de mensagem faz o mesmo.
 Glass top bar in chats	Vidro na barra superior dos chats
 Turn it off to leave a chat's top bar as Instagram draws it, with no frosted band behind it. The round glass buttons and the glass message bar stay.	Desative para deixar a barra superior de um chat como o Instagram a desenha, sem a faixa de vidro fosco atrás. Os botões redondos de vidro e a barra de mensagem de vidro continuam.
 Top bar tint in chats	Tom da barra superior dos chats

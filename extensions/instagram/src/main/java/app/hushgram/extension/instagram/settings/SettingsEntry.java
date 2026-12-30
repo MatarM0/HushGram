@@ -76,6 +76,7 @@ import app.hushgram.extension.instagram.misc.StoryBands;
 import app.hushgram.extension.instagram.misc.AccentTabIcons;
 import app.hushgram.extension.instagram.misc.TabIcons;
 import app.hushgram.extension.instagram.direct.CenterChatName;
+import app.hushgram.extension.instagram.direct.ChatTextDirection;
 import app.hushgram.extension.instagram.direct.GlassChat;
 import app.hushgram.extension.instagram.download.CallRecorder;
 import app.hushgram.extension.instagram.reels.BurnInGuard;
@@ -189,6 +190,7 @@ public final class SettingsEntry {
         GlassChat.install(context);
         GlassScreens.install(context);
         CenterChatName.install(context);
+        ChatTextDirection.install(context);
         CallRecorder.install(context);
         FullScreenBars.install(context);
         RefreshRate.install(context);

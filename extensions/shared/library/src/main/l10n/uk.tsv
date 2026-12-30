@@ -418,6 +418,8 @@ Carousel arrows	Стрілки каруселі
 Carousel canceled. Saved %1$d. Failed %2$d. Skipped %3$d.	Карусель скасовано. Збережено: %1$d. Помилок: %2$d. Пропущено: %3$d.
 Categories on their own page	Категорії на окремій сторінці
 Center names in chats	Імена в чатах по центру
+Right-to-left text in chats	Текст справа наліво в чатах
+A message that starts in Arabic, Hebrew or another right-to-left language reads from the right, so other words mixed into it stay in order. The message box does the same.	Повідомлення, яке починається арабською, івритом або іншою мовою з письмом справа наліво, читається справа, тож інші слова в ньому лишаються по порядку. У полі повідомлення все так само.
 Center the header text	Текст заголовка по центру
 Center the logo on Home's header	Логотип у шапці Головної по центру
 Center the name on profiles	Ім'я в профілях по центру

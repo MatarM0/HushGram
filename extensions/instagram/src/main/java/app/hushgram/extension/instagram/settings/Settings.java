@@ -1619,6 +1619,11 @@ public class Settings extends BaseSettings {
      * room for ({@link app.hushgram.extension.instagram.direct.CenterChatName}, #779). Off to start.
      */
     public static final BooleanSetting CENTER_CHAT_NAME = new BooleanSetting("hushgram_center_chat_name", FALSE);
+    /**
+     * A chat message that starts in a right-to-left language is laid out from the right, and the message
+     * box too ({@link app.hushgram.extension.instagram.direct.ChatTextDirection}). Off to start.
+     */
+    public static final BooleanSetting CHAT_TEXT_DIRECTION = new BooleanSetting("hushgram_chat_text_direction", FALSE);
 
     /** The message bar's gallery and microphone buttons move into the plus menu. Off to start. */
     public static final BooleanSetting MOVE_TO_PLUS_MENU = new BooleanSetting("hushgram_move_to_plus_menu", FALSE);

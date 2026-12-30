@@ -56,6 +56,7 @@ final class MessagesCategory {
                 || build.contains(PatchFamily.PLUS_MENU)
                 || build.contains(PatchFamily.GLASS_CHAT)
                 || build.contains(PatchFamily.CENTER_CHAT_NAME)
+                || build.contains(PatchFamily.CHAT_TEXT_DIRECTION)
                 || build.contains(PatchFamily.FULL_SCREEN_BARS)
                 || build.contains(PatchFamily.SAVED_ON_PROFILE)) {
             PreferenceCategory messages = category(screen, L10n.t("Messages"), SettingsIcons.CHATS,
@@ -294,6 +295,11 @@ final class MessagesCategory {
                 messages.addPreference(toggle(context, Settings.CENTER_CHAT_NAME, L10n.t("Center names in chats"),
                         L10n.t("Puts the name and username at the top of a chat in the middle of the bar. A long name "
                                 + "sits as near the middle as the call buttons leave room for.")));
+            }
+            if (build.contains(PatchFamily.CHAT_TEXT_DIRECTION)) {
+                messages.addPreference(toggle(context, Settings.CHAT_TEXT_DIRECTION, L10n.t("Right-to-left text in chats"),
+                        L10n.t("A message that starts in Arabic, Hebrew or another right-to-left language reads from the "
+                                + "right, so other words mixed into it stay in order. The message box does the same.")));
             }
             if (build.contains(PatchFamily.FULL_SCREEN_BARS)) {
                 messages.addPreference(toggle(context, Settings.FULL_SCREEN_MESSAGES, L10n.t("Full screen Messages"),
