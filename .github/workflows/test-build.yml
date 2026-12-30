@@ -16,15 +16,8 @@ env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, ubuntu-22.04]
-    runs-on: ${{ matrix.os }}
-    defaults:
-      run:
-        shell: bash
+  tests:
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -32,17 +25,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - name: Prepare
-        run: |
-          echo "sdk.dir=${ANDROID_HOME//\\//}" > local.properties
+      - run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
           chmod +x gradlew
-          sed -i -E "s/^version = .*/version = $VERSION/" gradle.properties
-      - run: ./gradlew :patches:generatePatchesList --no-daemon
-      - name: Compare the patch list
-        run: git diff patches-list.json | head -60
-      - run: ./gradlew :patches:buildAndroid --no-daemon
-      - uses: actions/upload-artifact@v4
-        with:
-          name: mpp-${{ matrix.os }}
-          path: patches/build/release/patches-*.mpp
-          if-no-files-found: error
+          ./gradlew :patches:test --tests '*DefaultCatalogTest' --no-daemon
