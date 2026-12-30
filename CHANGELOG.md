@@ -6,6 +6,7 @@ Every HushGram release, newest first.
 
 ### Features
 
+* `Right-to-left text in chats` is a new patch under Messages. A chat message that starts in Arabic, Hebrew or another right-to-left language reads from the right, so English words mixed into it stay in order. The message box does the same. Starts off.
 * `Line breaks in comments` is a new patch under Comments, below `Open comments without the keyboard`. The keyboard shows Return instead of Send while you write a comment, so you can start a new line. Post still sends it. Starts off. Asked for in #1189.
 * `Where story buttons sit` under Stories can move Mark as seen and Download into a story's three-dot menu, with Mark as seen first. `Where the mention pill goes` can put the mention count there too. Asked for in #1012.
 * `Hide Recent stories in Search` under Explore takes the Recent row of story circles off Search before you type, header and all, so no gap is left. Recent searches shown as a list stay. Starts off. Asked for in #1014.

@@ -151,6 +151,7 @@ public enum PatchFamily {
             Settings.GLASS_STORY_REPLY_BOX, Settings.GLASS_CHAT_BUTTONS, Settings.HELD_MESSAGE_BLUR,
             Settings.CHAT_BACKGROUND, Settings.GLASS_SOFT_FADE, Settings.GLASS_CHAT_NAME_SHADOW, Settings.GLASS_CHAT_BOX_RIM),
     CENTER_CHAT_NAME(FamilyNames.CENTER_CHAT_NAME, "centerChatName", null, Settings.CENTER_CHAT_NAME),
+    CHAT_TEXT_DIRECTION(FamilyNames.CHAT_TEXT_DIRECTION, "chatTextDirection", null, Settings.CHAT_TEXT_DIRECTION),
     CHAT_BUBBLES(FamilyNames.CHAT_BUBBLES, "chatBubbles", null, Settings.CHAT_BUBBLES),
     ASK_BEFORE_LIKE(FamilyNames.ASK_BEFORE_LIKE, "askBeforeLike", null, Settings.ASK_BEFORE_LIKE),
     ASK_BEFORE_REFRESH(FamilyNames.ASK_BEFORE_REFRESH, "askBeforeRefresh", null, Settings.ASK_BEFORE_REFRESH),

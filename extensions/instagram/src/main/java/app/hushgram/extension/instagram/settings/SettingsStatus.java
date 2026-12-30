@@ -978,6 +978,11 @@ public final class SettingsStatus {
         return false;
     }
 
+    /** Rewritten by the Right-to-left text in chats patch. */
+    public static boolean chatTextDirection() {
+        return false;
+    }
+
     /** Rewritten by the Center names in chats patch. */
     public static boolean centerChatName() {
         return false;

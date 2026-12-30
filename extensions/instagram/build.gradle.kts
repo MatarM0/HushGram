@@ -1056,6 +1056,14 @@ tasks.register("verifyAndroidBoundaries") {
             "app.hushgram.extension.instagram.settings.CommentKeyboardSettingsTest" to listOf(
                 "missingPatchHasNoSwitch", "aloneItStillGetsComments", "switchStartsOffUnderCommentsAndHonorsPause"
             ).flatMap { listOf("$it[28]", "$it[37]") },
+            "app.hushgram.extension.instagram.settings.ChatTextDirectionSettingsTest" to listOf(
+                "missingPatchHasNoRow", "theSwitchSitsUnderMessagesOffToStart", "theSwitchFollowsCenterNames"
+            ).flatMap { listOf("$it[28]", "$it[37]") },
+            "app.hushgram.extension.instagram.direct.ChatTextDirectionTest" to listOf(
+                "aMessageStartingInArabicReadsFromTheRight", "theLanguagesDirectionGivesWayToo",
+                "aMessageStartingInEnglishStillReadsFromTheLeft", "aRowUsedAgainGoesBack",
+                "aMarkBeforeTheMessageIsLookedPast", "theMessageBoxFollowsWhatIsTyped", "offOrPausedGivesInstagramsDirectionBack"
+            ).flatMap { listOf("$it[28]", "$it[37]") },
             "app.hushgram.extension.instagram.settings.CommentLineBreaksSettingsTest" to listOf(
                 "missingPatchHasNoSwitch", "aloneItStillGetsComments", "switchStartsOffRightUnderTheKeyboardSwitch"
             ).flatMap { listOf("$it[28]", "$it[37]") },

@@ -415,6 +415,8 @@ Carousel arrows	أسهم المجموعة
 Carousel canceled. Saved %1$d. Failed %2$d. Skipped %3$d.	أُلغيت المجموعة. حُفظ %1$d. فشل %2$d. تم تخطي %3$d.
 Categories on their own page	الأقسام في صفحة مستقلة
 Center names in chats	توسيط الأسماء في المحادثات
+Right-to-left text in chats	النص من اليمين إلى اليسار في المحادثات
+A message that starts in Arabic, Hebrew or another right-to-left language reads from the right, so other words mixed into it stay in order. The message box does the same.	الرسالة التي تبدأ بالعربية أو العبرية أو لغة أخرى تُكتب من اليمين إلى اليسار تُقرأ من اليمين، فتبقى الكلمات الأخرى المختلطة بها في ترتيبها. وينطبق ذلك على مربع الرسالة أيضًا.
 Center the header text	توسيط نص الترويسة
 Center the logo on Home's header	توسيط الشعار في ترويسة الرئيسية
 Center the name on profiles	توسيط الاسم في الملفات الشخصية

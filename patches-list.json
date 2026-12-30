@@ -5896,6 +5896,45 @@
       "options": []
     },
     {
+      "name": "Right-to-left text in chats",
+      "description": "A chat message that starts in Arabic, Hebrew or another right-to-left language reads from the right, so other words mixed into it stay in order. The message box does the same. Starts off. Turn it on in HushGram settings > Messages.",
+      "category": "Messages",
+      "use": true,
+      "dependencies": [
+        "BytecodePatch",
+        "HushGram settings"
+      ],
+      "compatiblePackages": {
+        "com.instagram.android": [
+          "459.0.0.47.68"
+        ]
+      },
+      "compatibility": [
+        {
+          "name": "Instagram",
+          "packageName": "com.instagram.android",
+          "description": null,
+          "appIconColor": 14757996,
+          "signatures": [
+            "3a10c50c18ba937506c2875e9047be74f8fd8b86fae2ff9feaa50a81fcb4c014",
+            "5f3e50f435583c9ae626302a71f7340044087a7e2c60adacfc254205a993e305"
+          ],
+          "targets": [
+            {
+              "version": "459.0.0.47.68",
+              "experimental": false,
+              "versionCodes": {
+                "ARM64_V8A": 386513489,
+                "ARMEABI_V7A": 386513438,
+                "X86": 386513440
+              }
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Rounded post corners",
       "description": "Rounds the corners of a post's photo, video and carousel pages in Home and Following, and of reels and stories if you like, at a small or large size. Profiles and Explore stay as Instagram draws them. Starts off. Turn it on in HushGram settings > Feed.",
       "category": "Feed",
