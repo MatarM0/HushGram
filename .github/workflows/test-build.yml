@@ -17,7 +17,14 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-22.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -27,17 +34,17 @@ jobs:
           java-version: "21"
       - name: Prepare
         run: |
-          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          echo "sdk.dir=${ANDROID_HOME//\\//}" > local.properties
           chmod +x gradlew
           sed -i -E "s/^version = .*/version = $VERSION/" gradle.properties
-          cp patches-list.json /tmp/committed-list.json
+          cp patches-list.json committed-list.json
       - run: ./gradlew :patches:generatePatchesList --no-daemon
       - name: Compare the patch list
-        run: diff /tmp/committed-list.json patches-list.json | head -60 || true
+        run: diff committed-list.json patches-list.json | head -60 || true
       - run: ./gradlew :patches:buildAndroid --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: mpp
+          name: mpp-${{ matrix.os }}
           path: patches/build/release/patches-*.mpp
           if-no-files-found: error
   tests:
