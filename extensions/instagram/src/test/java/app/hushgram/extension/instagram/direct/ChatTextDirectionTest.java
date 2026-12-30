@@ -51,6 +51,8 @@ public class ChatTextDirectionTest {
     private TextView message;
     private TextView elsewhere;
     private EditText box;
+    private FrameLayout list;
+    private FrameLayout composed;
 
     @Before
     public void prepare() {
@@ -60,7 +62,8 @@ public class ChatTextDirectionTest {
         activity = controller.get();
         ChatTextDirection.resetForTests();
         Map<String, Integer> ids = new HashMap<>();
-        for (String name : new String[]{GlassChat.CHAT, GlassChat.MESSAGE_LIST, ChatTextDirection.MESSAGE_BOX}) {
+        for (String name : new String[]{GlassChat.CHAT, GlassChat.MESSAGE_LIST, ChatTextDirection.MESSAGE_BOX,
+                ChatTextDirection.COMPOSED_MESSAGES}) {
             ids.put(name, View.generateViewId());
         }
         GlassChat.idsForTests = ids;
@@ -79,6 +82,11 @@ public class ChatTextDirectionTest {
         elsewhere = leftToRight(new TextView(activity));
         elsewhere.setText(MIXED);
         chat.addView(list);
+        composed = new FrameLayout(activity);
+        composed.setId(ids.get(ChatTextDirection.COMPOSED_MESSAGES));
+        composed.setVisibility(View.GONE);
+        chat.addView(composed);
+        this.list = list;
         chat.addView(box);
         chat.addView(elsewhere);
         activity.setContentView(chat);
@@ -170,5 +178,31 @@ public class ChatTextDirectionTest {
         assertEquals(View.TEXT_DIRECTION_LTR, message.getTextDirection());
         assertFalse(ChatTextDirection.check(activity));
         assertEquals(Boolean.FALSE, Settings.CHAT_TEXT_DIRECTION.defaultValue);
+    }
+
+    /** The second chat screen hides the usual list and keeps rows made of views in a view of its own. */
+    @Test
+    public void rowsOnTheSecondChatScreenAreRead() {
+        list.setVisibility(View.GONE);
+        composed.setVisibility(View.VISIBLE);
+        TextView row = new TextView(activity);
+        row.setText(MIXED);
+        composed.addView(row);
+        leftToRight(row);
+        assertTrue(ChatTextDirection.check(activity));
+        assertEquals(Layout.DIR_RIGHT_TO_LEFT, paragraph(row));
+    }
+
+    /** What Compose settled on gives way only for a text with a right-to-left letter it would lay out from the left. */
+    @Test
+    public void composeReadsFromTheFirstLetter() {
+        int left = ChatTextDirection.COMPOSE_LTR;
+        assertEquals(ChatTextDirection.COMPOSE_FIRST_LETTER, ChatTextDirection.composed(left, MIXED));
+        assertEquals(ChatTextDirection.COMPOSE_RTL, ChatTextDirection.composed(left, "\u200E" + MIXED));
+        assertEquals(left, ChatTextDirection.composed(left, "hello"));
+        assertEquals(left, ChatTextDirection.composed(left, null));
+        for (int other : new int[]{0, 2, 3, 4, 5}) assertEquals(other, ChatTextDirection.composed(other, MIXED));
+        Settings.CHAT_TEXT_DIRECTION.save(false);
+        assertEquals("off", left, ChatTextDirection.composed(left, MIXED));
     }
 }

@@ -5897,7 +5897,7 @@
     },
     {
       "name": "Right-to-left text in chats",
-      "description": "A chat message that starts in Arabic, Hebrew or another right-to-left language reads from the right, so other words mixed into it stay in order. The message box does the same. Starts off. Turn it on in HushGram settings > Messages.",
+      "description": "A chat message that starts in Arabic, Hebrew or another right-to-left language reads from the right, so other words mixed into it stay in order. The message box does the same, and so do other texts Instagram draws the way its newer chats are drawn. Starts off. Turn it on in HushGram settings > Messages.",
       "category": "Messages",
       "use": true,
       "dependencies": [

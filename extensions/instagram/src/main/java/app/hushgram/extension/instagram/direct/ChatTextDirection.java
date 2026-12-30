@@ -35,17 +35,31 @@ import app.hushgram.extension.shared.diagnostics.HookStatus;
  * itself unless a view asks for something else. On 459 a message is a TightTextView, whose
  * IgTextView asks for the language's direction when the phone's language was right to left as the
  * first one was made. With Instagram itself in English that's left to right, whatever a message says.
- * So this gives the texts in a chat's list of messages, and the message box, Android's choice back. Only a text holding a right-to-left letter is touched, and
- * only when its view asks for something else. Each paragraph keeps a direction of its own.
+ * So this gives the texts in a chat's list of messages, and the message box, Android's choice back.
+ * Only a text holding a right-to-left letter is touched, and only when its view asks for something
+ * else. Each paragraph keeps a direction of its own. The chat is found by the ids {@link GlassChat}
+ * and {@link ChatBackground} find it by, before a frame that follows a layout or a scroll.
  *
- * <p>No part of Instagram's code changes. The chat is found by the ids {@link GlassChat} and
- * {@link ChatBackground} find it by, before a frame that follows a layout or a scroll. With the
- * switch off, HushGram paused or anything thrown, each view gets Instagram's own direction back.
+ * <p>459 also has a second chat screen, which some accounts get: Compose draws its messages, with
+ * the usual list hidden beside it. There a message has no view to change, and Compose lays a text
+ * that asks for nothing from the side the app's own language starts at. The patch hands the direction
+ * Compose settled on to {@link #composed}, which has it read from the first letter instead. Compose
+ * doesn't say which screen a text is for, so that reaches the rest of Instagram's Compose text too.
+ *
+ * <p>With the switch off, HushGram paused or anything thrown, each view gets Instagram's own
+ * direction back, and Compose keeps the one it had.
  */
 public final class ChatTextDirection {
     static final String HOOK = "chat text direction";
     static final String COUNT_MESSAGES = "chat texts read from their first letter";
     static final String COUNT_BOX = "message boxes read from their first letter";
+    static final String COUNT_COMPOSED = "Compose texts read from their first letter";
+    /** The view the second chat screen's messages are drawn in. */
+    static final String COMPOSED_MESSAGES = "direct_thread_lazy_column_host";
+    /** Compose's own numbers for a text's direction. */
+    static final int COMPOSE_LTR = 1;
+    static final int COMPOSE_RTL = 2;
+    static final int COMPOSE_FIRST_LETTER = 4;
     /** The chat's message box. */
     static final String MESSAGE_BOX = "row_thread_composer_edittext";
     /** How long the search for a chat waits between tries while there's none, so a feed isn't searched every frame. */
@@ -146,9 +160,36 @@ public final class ChatTextDirection {
         }
         searchedAt = now;
         View found = ChatBackground.find(activity);
+        if (found == null) found = composedMessages(activity);
         list = new WeakReference<>(found);
         if (found != null) HookStatus.invoked(FamilyNames.CHAT_TEXT_DIRECTION);
         return found;
+    }
+
+    /** The second chat screen's messages, which can still hold rows made of views. */
+    @Nullable
+    private static View composedMessages(Activity activity) {
+        int id = GlassChat.id(activity, COMPOSED_MESSAGES);
+        View found = id == 0 ? null : activity.findViewById(id);
+        return found != null && found.isShown() ? found : null;
+    }
+
+    /**
+     * Called by the patch as Compose gets [text] ready to lay out, with the direction it settled on.
+     * Answers the direction to use: from the first letter for a text holding a right-to-left one that
+     * would be laid out from the left, else the same. Any thread. Never throws.
+     */
+    public static int composed(int direction, String text) {
+        try {
+            if (direction != COMPOSE_LTR || text == null || !on()) return direction;
+            int wanted = wanted(text);
+            if (wanted == View.TEXT_DIRECTION_INHERIT) return direction;
+            HookStatus.counted(FamilyNames.CHAT_TEXT_DIRECTION, COUNT_COMPOSED);
+            return wanted == View.TEXT_DIRECTION_RTL ? COMPOSE_RTL : COMPOSE_FIRST_LETTER;
+        } catch (Throwable failure) {
+            HookStatus.threw(FamilyNames.CHAT_TEXT_DIRECTION, HOOK + " in Compose", failure);
+            return direction;
+        }
     }
 
     /** A chat opened between two searches may draw no more frames by itself, so one look is asked for. */
